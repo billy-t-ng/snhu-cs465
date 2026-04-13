@@ -1,0 +1,11 @@
+<div class="card">
+  <img class="card-img-top" src="images/{{trip.image}}" alt="{{trip.name}}">
+  <div class="card-body">
+    <h5 class="card-title">{{trip.name}}</h5>
+    <p class="card-text">{{trip.resort}}</p>
+    <p class="card-text">{{trip.length}}</p>
+    <p class="card-text">${{trip.perPerson}} per person</p>
+    <p class="card-text">{{trip.description}}</p>
+    <button class="btn btn-warning" (click)="editTrip(trip)">Edit Trip</button>
+  </div>
+</div>
