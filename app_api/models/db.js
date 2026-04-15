@@ -60,5 +60,6 @@ connect();
 
 // Import the Mongoose schema
 require('./travlr');
+require('./users');
 
 module.exports = mongoose;

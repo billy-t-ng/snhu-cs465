@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TripCardComponent } from '../trip-card/trip-card';
 import { TripDataService } from '../services/trip-data.service';
+import { AuthenticationService } from '../services/authentication.service';
 import { Trip } from '../models/trip';
 
 @Component({
@@ -17,15 +18,20 @@ export class TripListingComponent implements OnInit {
   trips!: Trip[];
   message: string = '';
 
-  constructor(private tripDataService: TripDataService, private router: Router) {
-    console.log('trip-listing constructor');
+  constructor(
+    private tripDataService: TripDataService,
+    private authService: AuthenticationService,
+    private router: Router
+  ) {}
+
+  public isLoggedIn(): boolean {
+    return this.authService.isLoggedIn();
   }
 
   private getStuff(): void {
     this.tripDataService.getTrips().subscribe({
       next: (value: any) => {
         this.trips = value;
-        console.log(this.trips);
       },
       error: (error: any) => {
         console.log('Error: ' + error);
@@ -38,7 +44,6 @@ export class TripListingComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log('ngOnInit');
     this.getStuff();
   }
 }

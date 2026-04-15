@@ -1,17 +1,24 @@
 const express = require('express');
 const router = express.Router();
+const { expressjwt } = require('express-jwt');
+
+const auth = expressjwt({
+  secret: process.env.JWT_SECRET,
+  algorithms: ['HS256'],
+  requestProperty: 'payload'
+});
+
 const tripsController = require('../controllers/trips');
+const authController = require('../controllers/authentication');
 
-// GET all trips
+// Auth routes
+router.post('/register', authController.register);
+router.post('/login', authController.login);
+
+// Trip routes
 router.get('/trips', tripsController.tripsList);
-
-// GET single trip by code
 router.get('/trips/:tripCode', tripsController.tripsFindByCode);
-
-// POST - add a trip
-router.route('/trips').post(tripsController.tripsAddTrip);
-
-// PUT - update a trip
-router.route('/trips/:tripCode').put(tripsController.tripsUpdateTrip);
+router.post('/trips', auth, tripsController.tripsAddTrip);
+router.put('/trips/:tripCode', auth, tripsController.tripsUpdateTrip);
 
 module.exports = router;
